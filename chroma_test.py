@@ -1,6 +1,27 @@
 """ Embedding: Traduzir dados complexos em array de vetores.
     Nearest Neighbor Search - Encontrar os vetores com menor distancia.
+    Pitagoras para calcular dist.
 """
+"""
+    DISTANCIA EUCLIDIANA:
+    1. 'dst1' calcula a diferença horizontal ao quadrado: $\Delta x^2 = (x_1 - x_2)^2$
+    2. 'dst2' calcula a diferença vertical ao quadrado: $\Delta y^2 = (y_1 - y_2)^2$
+    3. O retorno faz a soma desses catetos ao quadrado e aplica a raiz quadrada (elevado a 0.5),
+   descobrindo a hipotenusa, que é a distância em linha reta entre os pontos.
+
+    Mesma métrica Distância L2 que o ChromaDB utiliza por padrão para calcular o 'score' de proximidade
+    entre os vetores de texto.
+"""
+def distancia(p1, p2):
+    dst1 = (p1[0] - p2[0]) ** 2
+    dst2 = (p1[1] - p2[1]) ** 2
+    return (dst1 + dst2) ** 0.5
+
+rslt1 = distancia((2, 3), (2.1, 3.2))
+rslt2 = distancia((2, 3), (9, 1))
+
+print(f"rslt1: {rslt1} \nrslt2: {rslt2} \n")
+
 import chromadb
 
 chroma_client = chromadb.Client()
